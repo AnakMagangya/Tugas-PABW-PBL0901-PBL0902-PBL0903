@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Delete Car | {{servermana}}</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h2>Delete Car Data - {{servermana}}</h2>
+      <form action="{{url_for('deletecarsave', ms=servermana)}}" method="post">
+        <div class="form-group">
+          <label for="carId">Car ID</label>
+          <input type="text" class="form-control" id="carId" name="carId" placeholder="Enter Car ID" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+      <br>
+      <a href="{{url_for('readcar', ms=servermana)}}" class="btn btn-secondary">Back to Read</a>
+    </div>
+  </body>
+</html>

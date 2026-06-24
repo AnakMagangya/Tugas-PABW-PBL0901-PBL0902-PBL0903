@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Search Car | {{servermana}}</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h2>Search Car Data - {{servermana}}</h2>
+      <form action="{{url_for('searchcarsave', ms=servermana)}}" method="get">
+        <div class="form-group">
+          <label for="keyword">Keyword</label>
+          <input type="text" class="form-control" id="keyword" name="keyword" placeholder="Enter keyword (name, brand, model)" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      {% if rows %}
+      <br>
+      <h3>Search Results for "{{keyword}}"</h3>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for data in rows %}
+          <tr>
+            <td>{{data.id}}</td>
+            <td>{{data.carname}}</td>
+            <td>{{data.carbrand}}</td>
+            <td>{{data.carmodel}}</td>
+            <td>{{data.carprice}}</td>
+            <td>{{data.description}}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+
+      <br>
+      <a href="{{url_for('readcar', ms=servermana)}}" class="btn btn-secondary">Back to Read</a>
+    </div>
+  </body>
+</html>

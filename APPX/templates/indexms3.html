@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MS3 Car Project</title>
+</head>
+
+<body>
+
+    <h1>Microservice MS3 | Car Project</h1>
+
+    <p>
+        Demo:
+        <a href="/createcar/MS3">Create</a> /
+        <a href="/readcar/MS3">Read</a> /
+        <a href="/updatecar/MS3">Update</a> /
+        <a href="/deletecar/MS3">Delete</a> /
+        <a href="/searchcar/MS3">Search</a>
+    </p>
+
+    <hr>
+
+    <h2>View Car Data DB-B</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Description</th>
+        </tr>
+
+        {% for row in rows_dbb %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.carname }}</td>
+            <td>{{ row.carbrand }}</td>
+            <td>{{ row.carmodel }}</td>
+            <td>{{ row.carprice }}</td>
+            <td>{{ row.description }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <h2>View Car Data DB-A</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Description</th>
+        </tr>
+
+        {% for row in rows_dba %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.carname }}</td>
+            <td>{{ row.carbrand }}</td>
+            <td>{{ row.carmodel }}</td>
+            <td>{{ row.carprice }}</td>
+            <td>{{ row.description }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
